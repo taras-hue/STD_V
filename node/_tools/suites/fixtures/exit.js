@@ -26,9 +26,4 @@
 // OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
 // USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-// This has been manually modified.
-// TODO(Nautigsam) Should process.exit support passing a string like Node does under the hood?
-// Original:
-// process.exit(process.argv[2] || 1);
-const firstArg = parseInt(process.argv[2]);
-process.exit(isNaN(firstArg) ? 1 : firstArg);
+process.exit(process.argv[2] || 1);
