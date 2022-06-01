@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// Copyright 2018-2022 the Deno authors. All rights reserved. MIT license.
+// Copyright 2016-2022 Yarn Contributors. All rights reserved. BSD 2-Clause License
 module.exports =
 /******/ (function(modules) { // webpackBootstrap
 /******/ 	// The module cache
