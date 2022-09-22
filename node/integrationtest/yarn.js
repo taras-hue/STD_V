@@ -19583,7 +19583,7 @@ $exports.store = store;
      * @returns {boolean} Returns `true` if `value` is a buffer, else `false`.
      * @example
      *
-     * _.isBuffer(new Buffer(2));
+     * _.isBuffer(Buffer.alloc(2));
      * // => true
      *
      * _.isBuffer(new Uint8Array(2));
@@ -70336,7 +70336,7 @@ var shift = __webpack_require__(1015)
 
 var SIGNAL_FLUSH = (Buffer.from && Buffer.from !== Uint8Array.from)
   ? Buffer.from([0])
-  : new Buffer([0])
+  : Buffer.from([0])
 
 var onuncork = function(self, fn) {
   if (self._corked) self.once('uncork', fn)
@@ -78292,7 +78292,7 @@ module.exports = toBuffer
 var makeBuffer = Buffer.from && Buffer.from !== Uint8Array.from ? Buffer.from : bufferFrom
 
 function bufferFrom (buf, enc) {
-  return new Buffer(buf, enc)
+  return Buffer.from(buf, enc)
 }
 
 function toBuffer (buf, enc) {
@@ -102292,7 +102292,7 @@ function fill (buffer, val, start, end, encoding) {
       return fillWithNumber(buffer, val.charCodeAt(0), start, end)
     }
 
-    val = new Buffer(val, encoding)
+    val = Buffer.from(val, encoding)
   }
 
   if (Buffer.isBuffer(val)) {
@@ -119141,7 +119141,7 @@ module.exports = {
     h1.update(hmac.digest());
     h1 = h1.digest();
     var h2 = crypto.createHmac(hashAlg, secret);
-    h2.update(new Buffer(parsedSignature.params.signature, 'base64'));
+    h2.update(Buffer.from(parsedSignature.params.signature, 'base64'));
     h2 = h2.digest();
 
     /* Node 0.8 returns strings from .digest(). */
@@ -124028,7 +124028,7 @@ module.exports = function (iconv) {
     // Node authors rewrote Buffer internals to make it compatible with
     // Uint8Array and we cannot patch key functions since then.
     // Note: this does use older Buffer API on a purpose
-    iconv.supportsNodeEncodingsExtension = !(Buffer.from || new Buffer(0) instanceof Uint8Array);
+    iconv.supportsNodeEncodingsExtension = !(Buffer.from || Buffer.alloc(0) instanceof Uint8Array);
 
     iconv.extendNodeEncodings = function extendNodeEncodings() {
         if (original) return;
@@ -131284,7 +131284,7 @@ function isArrayLikeObject(value) {
  * @returns {boolean} Returns `true` if `value` is a buffer, else `false`.
  * @example
  *
- * _.isBuffer(new Buffer(2));
+ * _.isBuffer(Buffer.alloc(2));
  * // => true
  *
  * _.isBuffer(new Uint8Array(2));
