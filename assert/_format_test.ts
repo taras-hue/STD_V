@@ -3,6 +3,8 @@ import { green, red, stripColor } from "../fmt/colors.ts";
 import { assertEquals, assertThrows } from "../assert/mod.ts";
 import { format } from "./_format.ts";
 
+// This file been copied to `std/expect`.
+
 Deno.test("assert diff formatting (strings)", () => {
   assertThrows(
     () => {
