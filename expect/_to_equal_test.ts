@@ -222,4 +222,44 @@ Deno.test("expect().toEqual same Set with object keys", () => {
 Deno.test("expect().toEqual() does not throw when a key with undfined value exists in only one of values", () => {
   // bar: undefined is ignored in comparison
   expect({ foo: 1, bar: undefined }).toEqual({ foo: 1 });
+  expect({ foo: 1, bar: undefined }).not.toEqual({ foo: undefined });
+});
+
+// https://github.com/denoland/deno_std/issues/4244
+Deno.test("align to jest test cases", () => {
+  function create() {
+    class Person {
+      constructor(public readonly name = "deno") {}
+    }
+    return new Person();
+  }
+
+  expect([create()]).toEqual([create()]);
+  expect(
+    new (class A {
+      #hello = "world";
+    })(),
+  ).toEqual(
+    new (class B {
+      #hello = "world";
+    })(),
+  );
+  expect(
+    new WeakRef({ hello: "world" }),
+  ).toEqual(
+    new (class<T extends object> extends WeakRef<T> {})({ hello: "world" }),
+  );
+
+  expect({ a: undefined, b: undefined }).toEqual({
+    a: undefined,
+    c: undefined,
+  });
+  expect({ a: undefined, b: undefined }).toEqual({ a: undefined });
+
+  class A {}
+  class B {}
+  expect(new A()).toEqual(new B());
+  assertThrows(() => {
+    expect(new A()).not.toEqual(new B());
+  }, AssertionError);
 });
